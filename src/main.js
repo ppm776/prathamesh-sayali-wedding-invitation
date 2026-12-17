@@ -22,7 +22,7 @@ const invitation = {
     seconds: 'SECONDS',
     venueLabel: 'THE WEDDING CEREMONY',
     venue: 'Gore Mangal Karyalay',
-    address: 'Brahmanpuri, Jilbe Chowk, Miraj',
+    address: 'Brahmanpuri, Jilebi Chowk, Miraj',
     mapButton: 'OPEN MAPS',
     calendarButton: 'ADD TO CALENDAR',
     musicPlay: 'Play background music',
