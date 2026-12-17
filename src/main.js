@@ -79,6 +79,95 @@ document.body.classList.add('motion-ready');
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+function createOpeningScreen() {
+  if (reduceMotion.matches) return;
+
+  const opening = document.createElement('div');
+  opening.className = 'opening-screen';
+  opening.setAttribute('aria-hidden', 'true');
+  opening.innerHTML = `
+    <div class="opening-screen-inner">
+      <div class="opening-monogram">P <span class="opening-heart" aria-hidden="true">♥</span> S</div>
+      <div class="opening-line"></div>
+    </div>
+  `;
+  document.body.appendChild(opening);
+  window.setTimeout(() => opening.remove(), 2000);
+}
+
+createOpeningScreen();
+
+function createBloomAccents() {
+  if (reduceMotion.matches) return;
+
+  const mark = document.querySelector('.ganesha-mark');
+  const names = document.querySelector('h1');
+  if (!mark || !names) return;
+
+  const markPositions = [
+    [8, 18, -14, -12, -35],
+    [78, 8, 12, -16, 42],
+    [92, 48, 18, 4, 70],
+    [12, 74, -16, 12, -58],
+    [46, 94, 2, 14, 24],
+  ];
+
+  markPositions.forEach(([left, top, x, y, rotation], index) => {
+    const bloom = document.createElement('span');
+    bloom.className = 'bloom';
+    bloom.setAttribute('aria-hidden', 'true');
+    bloom.style.left = `${left}%`;
+    bloom.style.top = `${top}%`;
+    bloom.style.setProperty('--bloom-x', `${x}px`);
+    bloom.style.setProperty('--bloom-y', `${y}px`);
+    bloom.style.setProperty('--bloom-rotation', `${rotation}deg`);
+    bloom.style.setProperty('--bloom-duration', `${1.1 + (index % 3) * .18}s`);
+    bloom.style.setProperty('--bloom-delay', `${1.45 + index * .12}s`);
+    mark.appendChild(bloom);
+  });
+
+  const namePositions = [
+    [4, 34, -18, -8, -38],
+    [18, 88, -10, 14, 48],
+    [47, 94, 4, 12, 64],
+    [78, 86, 12, 10, -42],
+    [96, 32, 16, -8, 36],
+  ];
+
+  namePositions.forEach(([left, top, x, y, rotation], index) => {
+    const bloom = document.createElement('span');
+    bloom.className = 'bloom-name';
+    bloom.setAttribute('aria-hidden', 'true');
+    bloom.style.left = `${left}%`;
+    bloom.style.top = `${top}%`;
+    bloom.style.setProperty('--bloom-x', `${x}px`);
+    bloom.style.setProperty('--bloom-y', `${y}px`);
+    bloom.style.setProperty('--bloom-rotation', `${rotation}deg`);
+    bloom.style.setProperty('--bloom-duration', `${1.05 + (index % 2) * .18}s`);
+    bloom.style.setProperty('--bloom-delay', `${1.72 + index * .1}s`);
+    names.appendChild(bloom);
+  });
+
+  document.querySelectorAll('h1 .name').forEach((name) => {
+    name.classList.add('name-shimmer');
+  });
+}
+
+function createButterfly() {
+  if (reduceMotion.matches) return;
+
+  const invitation = document.querySelector('.invitation');
+  if (!invitation) return;
+
+  const butterfly = document.createElement('span');
+  butterfly.className = 'butterfly';
+  butterfly.setAttribute('aria-hidden', 'true');
+  invitation.appendChild(butterfly);
+}
+
+createBloomAccents();
+createButterfly();
+
 function createPetals() {
   if (reduceMotion.matches) return;
 
@@ -95,6 +184,47 @@ function createPetals() {
 }
 
 createPetals();
+
+function createPointerGlow() {
+  if (reduceMotion.matches || window.matchMedia('(pointer: coarse)').matches) return;
+
+  const glow = document.createElement('span');
+  glow.className = 'pointer-glow';
+  glow.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(glow);
+
+  window.addEventListener('pointermove', (event) => {
+    glow.style.left = `${event.clientX}px`;
+    glow.style.top = `${event.clientY}px`;
+    glow.classList.add('is-visible');
+  }, { passive: true });
+
+  document.addEventListener('mouseleave', () => glow.classList.remove('is-visible'));
+}
+
+function addCardTilt() {
+  if (reduceMotion.matches || window.matchMedia('(pointer: coarse)').matches) return;
+
+  const cardInner = document.querySelector('.invitation-inner');
+  const card = document.querySelector('.invitation');
+  if (!cardInner || !card) return;
+
+  card.addEventListener('pointermove', (event) => {
+    const bounds = card.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - .5;
+    const y = (event.clientY - bounds.top) / bounds.height - .5;
+    cardInner.style.setProperty('--tilt-x', `${(-y * 1.8).toFixed(2)}deg`);
+    cardInner.style.setProperty('--tilt-y', `${(x * 2.2).toFixed(2)}deg`);
+  }, { passive: true });
+
+  card.addEventListener('pointerleave', () => {
+    cardInner.style.setProperty('--tilt-x', '0deg');
+    cardInner.style.setProperty('--tilt-y', '0deg');
+  });
+}
+
+createPointerGlow();
+addCardTilt();
 
 function updateMusicControl() {
   const copyKey = musicPlaybackFailed
@@ -129,7 +259,11 @@ async function startBackgroundMusic() {
   }
 }
 
-function setLanguage(language) {
+function setLanguage(language, animate = false) {
+  if (animate) {
+    createOpeningScreen();
+  }
+
   currentLanguage = language;
   document.documentElement.lang = language;
   document.body.classList.toggle('marathi', language === 'mr');
@@ -158,10 +292,11 @@ function setLanguage(language) {
     ? 'प्रथमेश आणि सायली | विवाह निमंत्रण'
     : 'Prathamesh & Sayali | Wedding Invitation';
   updateMusicControl();
+
 }
 
 languageButtons.forEach((button) => {
-  button.addEventListener('click', () => setLanguage(button.dataset.language));
+  button.addEventListener('click', () => setLanguage(button.dataset.language, true));
 });
 
 setLanguage(currentLanguage);
