@@ -75,6 +75,27 @@ const musicLabel = musicToggle.querySelector('[data-copy]');
 let musicPlaybackFailed = false;
 let musicIsPlaying = false;
 
+document.body.classList.add('motion-ready');
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function createPetals() {
+  if (reduceMotion.matches) return;
+
+  for (let index = 0; index < 14; index += 1) {
+    const petal = document.createElement('span');
+    petal.className = 'petal';
+    petal.setAttribute('aria-hidden', 'true');
+    petal.style.left = `${(index * 7.3 + 3) % 100}%`;
+    petal.style.setProperty('--petal-duration', `${10 + (index % 6) * 1.8}s`);
+    petal.style.setProperty('--petal-delay', `${(index % 7) * -1.7}s`);
+    petal.style.animationDirection = index % 2 === 0 ? 'normal' : 'reverse';
+    document.body.appendChild(petal);
+  }
+}
+
+createPetals();
+
 function updateMusicControl() {
   const copyKey = musicPlaybackFailed
     ? 'musicUnavailable'
@@ -193,7 +214,16 @@ function updateCountdown() {
 
   ids.forEach((id, index) => {
     const value = String(values[index]).padStart(2, '0');
-    document.getElementById(id).textContent = value.replace(/\d/g, (digit) => digits[Number(digit)]);
+    const element = document.getElementById(id);
+    const formattedValue = value.replace(/\d/g, (digit) => digits[Number(digit)]);
+    if (element.textContent !== formattedValue) {
+      element.textContent = formattedValue;
+      if (id === 'seconds') {
+        element.classList.remove('count-tick');
+        void element.offsetWidth;
+        element.classList.add('count-tick');
+      }
+    }
   });
 }
 
