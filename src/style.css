@@ -365,7 +365,25 @@ body:not(.marathi) .family-lines p:first-child { position: relative; left: clamp
 .marathi { font-family: 'Noto Serif Devanagari', serif; }
 .marathi .invitation-inner { padding-top: 30px; }
 .marathi .invitation-line { font-size: 17px; line-height: 1.7; }
-.marathi h1 { font-family: 'Noto Serif Devanagari', serif; font-size: clamp(42px, 6.8vw, 58px); }
+.marathi h1 {
+  overflow: visible;
+  font-family: 'Noto Serif Devanagari', serif;
+  font-size: clamp(42px, 6.8vw, 58px);
+  line-height: 1.5;
+  padding: 18px 16px 16px;
+}
+.marathi h1 .name {
+  display: block;
+  min-height: 1.5em;
+  padding: 4px 4px 6px;
+  line-height: 1.45;
+  text-align: center;
+  white-space: nowrap;
+}
+.marathi h1 .ampersand {
+  min-height: 1.5em;
+  line-height: 1.45;
+}
 .marathi .family-lines, .marathi .address, .marathi .closing { font-size: 15px; line-height: 1.8; }
 .marathi .announcement, .marathi .eyebrow { letter-spacing: 0; font-size: 13px; }
 .marathi .date-day, .marathi .date-time { letter-spacing: 0; font-size: 14px; }
@@ -492,7 +510,8 @@ body:not(.marathi) .family-lines p:first-child { position: relative; left: clamp
   .site-footer { padding-top: 22px; font-size: 9px; }
   .marathi .invitation-inner { padding-top: 30px; }
   .marathi .invitation-line { font-size: 15px; }
-  .marathi h1 { font-size: clamp(22px, 7vw, 42px); }
+  .marathi h1 { font-size: clamp(22px, 7vw, 42px); line-height: 1.5; padding: 14px 8px 12px; }
+  .marathi h1 .name { padding: 5px 2px 6px; line-height: 1.45; }
   .marathi .family-lines { font-size: 12px; }
   .marathi .date-main { font-size: 20px; }
   .marathi .venue-block h2 { font-size: 23px; }
