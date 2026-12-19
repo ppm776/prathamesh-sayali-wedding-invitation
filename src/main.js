@@ -171,11 +171,11 @@ createButterfly();
 function createPetals() {
   if (reduceMotion.matches) return;
 
-  for (let index = 0; index < 14; index += 1) {
+  for (let index = 0; index < 7; index += 1) {
     const petal = document.createElement('span');
     petal.className = 'petal';
     petal.setAttribute('aria-hidden', 'true');
-    petal.style.left = `${(index * 7.3 + 3) % 100}%`;
+    petal.style.left = `${(index * (100 / 7) + 4) % 100}%`;
     petal.style.setProperty('--petal-duration', `${10 + (index % 6) * 1.8}s`);
     petal.style.setProperty('--petal-delay', `${(index % 7) * -1.7}s`);
     petal.style.animationDirection = index % 2 === 0 ? 'normal' : 'reverse';

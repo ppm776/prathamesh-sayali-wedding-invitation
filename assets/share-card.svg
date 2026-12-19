@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-labelledby="title description">
+  <title id="title">Prathamesh and Sayali wedding invitation</title>
+  <desc id="description">A pink wedding announcement with the ceremony date, venue, and a prompt to open the digital invitation link.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff8fb"/>
+      <stop offset=".52" stop-color="#f8e9ef"/>
+      <stop offset="1" stop-color="#f0d7e1"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".43"/>
+    </linearGradient>
+    <linearGradient id="rose" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#cf8fa5"/>
+      <stop offset="1" stop-color="#a95c79"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#90516a" flood-opacity=".14"/>
+    </filter>
+  </defs>
+
+  <rect width="1080" height="1350" fill="url(#background)"/>
+  <circle cx="92" cy="228" r="118" fill="#fff" opacity=".25"/>
+  <circle cx="1018" cy="1055" r="170" fill="#fff" opacity=".28"/>
+  <circle cx="1000" cy="245" r="5" fill="#c17d96" opacity=".45"/>
+  <circle cx="78" cy="1088" r="6" fill="#c17d96" opacity=".42"/>
+  <path d="M92 342h18m-9-9v18M968 392h18m-9-9v18M125 1014h18m-9-9v18M942 1110h18m-9-9v18" stroke="#c17d96" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+
+  <rect x="58" y="52" width="964" height="1246" rx="58" fill="url(#glass)" stroke="#fff" stroke-opacity=".92" stroke-width="3" filter="url(#shadow)"/>
+  <rect x="83" y="77" width="914" height="1196" rx="43" fill="none" stroke="#d9a6b8" stroke-opacity=".48" stroke-width="2"/>
+
+  <text x="540" y="158" text-anchor="middle" fill="#a95c79" font-family="Georgia, serif" font-size="29" letter-spacing="2">॥ श्री गणेशाय नमः ॥</text>
+  <path d="M425 194h96m38 0h96" stroke="#d6a0b3" stroke-width="2"/>
+  <path d="m540 185 9 9-9 9-9-9z" fill="#bd7e96"/>
+
+  <rect x="326" y="238" width="428" height="54" rx="27" fill="#fff" fill-opacity=".72" stroke="#fff" stroke-width="2"/>
+  <text x="540" y="273" text-anchor="middle" fill="#a95c79" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3">A WEDDING INVITATION</text>
+
+  <text x="540" y="365" text-anchor="middle" fill="#744456" font-family="Georgia, serif" font-size="38">Together with our families,</text>
+  <text x="540" y="415" text-anchor="middle" fill="#744456" font-family="Georgia, serif" font-size="35">we invite you to celebrate</text>
+
+  <text x="540" y="552" text-anchor="middle" fill="#6e3f52" font-family="Georgia, serif" font-size="82" font-weight="500">Prathamesh</text>
+  <text x="540" y="614" text-anchor="middle" fill="#bd7e96" font-family="Georgia, serif" font-size="54" font-style="italic">&amp;</text>
+  <text x="540" y="713" text-anchor="middle" fill="#6e3f52" font-family="Georgia, serif" font-size="86" font-weight="500">Sayali</text>
+
+  <rect x="166" y="780" width="748" height="174" rx="34" fill="#fff" fill-opacity=".62" stroke="#fff" stroke-opacity=".95" stroke-width="2"/>
+  <text x="540" y="834" text-anchor="middle" fill="#a95c79" font-family="Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="3">TUESDAY</text>
+  <text x="540" y="887" text-anchor="middle" fill="#704353" font-family="Georgia, serif" font-size="39">26 January 2027</text>
+  <text x="540" y="926" text-anchor="middle" fill="#86596a" font-family="Arial, sans-serif" font-size="21" letter-spacing="2">12:35 PM</text>
+
+  <text x="540" y="1024" text-anchor="middle" fill="#a95c79" font-family="Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="3">THE WEDDING CEREMONY</text>
+  <text x="540" y="1073" text-anchor="middle" fill="#704353" font-family="Georgia, serif" font-size="35">Gore Mangal Karyalay</text>
+  <text x="540" y="1112" text-anchor="middle" fill="#86596a" font-family="Arial, sans-serif" font-size="23">Miraj</text>
+
+  <text x="540" y="1171" text-anchor="middle" fill="#744456" font-family="Georgia, serif" font-size="25">We would be delighted to celebrate with you.</text>
+  <rect x="180" y="1203" width="720" height="54" rx="27" fill="url(#rose)"/>
+  <text x="540" y="1238" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="1.5">OPEN THE INVITATION LINK IN OUR MESSAGE</text>
+</svg>
